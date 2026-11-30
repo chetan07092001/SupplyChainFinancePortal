@@ -82,6 +82,7 @@ const transformData = (data) =>
         winame: item.winame || "-",
         spokeName: item.spokeName || "-",
         spokeCode: item.spokeCode || "-",
+        invoiceNumber: item.invoiceNumber || "-",
         referenceNo: item.referenceNo || "-",
         settlementReferenceNo: item.settlementReferenceNo || "-",
         outstandingAmount:
@@ -133,22 +134,23 @@ const transformData = (data) =>
   );
 
 const COLUMNS = [
-  { Header: "S.No", accessor: "sno", width: "7%", align: "left" },
-  { Header: "WI NAME", accessor: "winame", width: "15%", align: "left" },
-  { Header: "SPOKE NAME", accessor: "spokeName", width: "12%", align: "left" },
-  { Header: "SPOKE CODE", accessor: "spokeCode", width: "10%", align: "left" },
-  { Header: "REFERENCE NO.", accessor: "referenceNo", width: "12%", align: "left" },
+  { Header: "S.No", accessor: "sno", width: "4%", align: "left" },
+  { Header: "WI NAME", accessor: "winame", width: "13%", align: "left" },
+  { Header: "SPOKE NAME", accessor: "spokeName", width: "9%", align: "left" },
+  { Header: "SPOKE CODE", accessor: "spokeCode", width: "8%", align: "left" },
+  { Header: "INVOICE NUMBER", accessor: "invoiceNumber", width: "9%", align: "left" },
+  { Header: "REFERENCE NO.", accessor: "referenceNo", width: "11%", align: "left" },
   {
     Header: "SETTLEMENT REF. NO.",
     accessor: "settlementReferenceNo",
-    width: "12%",
+    width: "13%",
     align: "left",
   },
-  { Header: "OUTSTANDING AMOUNT", accessor: "outstandingAmount", width: "12%", align: "left" },
-  { Header: "DAYS REMAINING", accessor: "daysRemaining", width: "8%", align: "left" },
-  { Header: "TRANSACTION DATE", accessor: "transactionDate", width: "12%", align: "left" },
-  { Header: "STATUS", accessor: "status", width: "12%", align: "left" },
-  { Header: "VIEW", accessor: "view", width: "8%", align: "center" },
+  { Header: "OUTSTANDING AMOUNT", accessor: "outstandingAmount", width: "9%", align: "left" },
+  { Header: "DAYS REMAINING", accessor: "daysRemaining", width: "6%", align: "left" },
+  { Header: "TRANSACTION DATE", accessor: "transactionDate", width: "8%", align: "left" },
+  { Header: "STATUS", accessor: "status", width: "6%", align: "left" },
+  { Header: "VIEW", accessor: "view", width: "4%", align: "center" },
 ];
 
 export default function DataTable() {
@@ -186,7 +188,12 @@ export default function DataTable() {
     const requestedStatus = getStatusGroup(query);
     const knownStatuses = ["DISBURSED", "PARTIALLYDISBURSED", "REJECTED"];
     const filteredData = sourceData.filter((item) => {
-      const matchesWorkItemOrSpoke = [item.winame, item.spokeName, item.spokeCode].some((value) =>
+      const matchesWorkItemOrSpoke = [
+        item.winame,
+        item.spokeName,
+        item.spokeCode,
+        item.invoiceNumber,
+      ].some((value) =>
         String(value || "")
           .toLowerCase()
           .includes(query)

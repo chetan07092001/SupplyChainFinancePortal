@@ -159,10 +159,12 @@ function Sidenav({ color, brand, brandName, routes, ...rest }) {
             <Collapse in={!!expandedParents[key]} timeout="auto" unmountOnExit>
               <List sx={{ pl: 2 }}>
                 {children.map((child) => {
-                  // If child route belongs to EOnboarding, navigate to parent route with a hash
+                  // If child route belongs to EOnboarding or invoice_management, navigate to parent route with a hash
                   const childRoutePath =
-                    child.route && child.route.startsWith("E-onboarding")
-                      ? `E-onboarding#${child.route.split("/").pop()}`
+                    child.route &&
+                    (child.route.startsWith("E-onboarding") ||
+                      child.route.startsWith("invoice_management"))
+                      ? `${child.route.split("/")[0]}#${child.route.split("/").pop()}`
                       : child.route;
 
                   return (

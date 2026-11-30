@@ -28,6 +28,7 @@ import AnchorChecker from "layouts/E-onboarding/AnchorChecker";
 import DraftTab from "layouts/E-onboarding/DraftTab";
 import EarlyPaymentRecommendation from "layouts/EarlyPaymentRecommendation/EarlyPaymentRecommendation";
 import LimitInsights from "layouts/LimitInsights/LimitInsights";
+import InvoiceManagementHub from "layouts/InvoiceManagementHub/InvoiceManagementHub";
 let routes = [
   {
     type: "collapse",
@@ -60,6 +61,74 @@ let routes = [
     icon: <Icon fontSize="small">report_icon</Icon>,
     route: "discrepancy",
     component: <Descrepency />,
+  },
+  {
+    type: "collapse",
+    name: "Limit Insights",
+    key: "LimitInsights",
+    icon: <Icon fontSize="small">bar_chart</Icon>,
+    route: "limit_insights",
+    component: <LimitInsights />,
+  },
+  {
+    type: "collapse",
+    name: "E-onboarding",
+    key: "E-onboarding",
+    icon: <Icon fontSize="small">gavel</Icon>,
+    route: "E-onboarding",
+    component: <EOnboarding />,
+    children: [
+      {
+        type: "collapse",
+        name: "Initiate Onboarding",
+        key: "AnchorMaker",
+        icon: <Icon fontSize="small">chevron_right</Icon>,
+        route: "E-onboarding/anchor-maker",
+        component: <AnchorMaker />,
+      },
+      {
+        type: "collapse",
+        name: "Anchor Checker",
+        key: "AnchorChecker",
+        icon: <Icon fontSize="small">chevron_right</Icon>,
+        route: "E-onboarding/anchor-checker",
+        component: <AnchorChecker />,
+      },
+    ],
+  },
+  {
+    type: "collapse",
+    name: "Invoice Management",
+    key: "Invoice Management",
+    icon: <Icon fontSize="small">receipt_long</Icon>,
+    route: "invoice_management",
+    component: <InvoiceManagementHub />,
+    children: [
+      {
+        type: "collapse",
+        name: "Invoice Management",
+        key: "InvoiceManagement",
+        icon: <Icon fontSize="small">chevron_right</Icon>,
+        route: "invoice_management/invoice-management",
+        component: <InvoiceManagement />,
+      },
+      {
+        type: "collapse",
+        name: "Approve Invoice",
+        key: "ApproveInvoice",
+        icon: <Icon fontSize="small">chevron_right</Icon>,
+        route: "invoice_management/approve-invoice",
+        component: <ApproveInvoice />,
+      },
+      {
+        type: "collapse",
+        name: "Invoice Status",
+        key: "InvoiceStatus",
+        icon: <Icon fontSize="small">chevron_right</Icon>,
+        route: "invoice_management/invoice-status",
+        component: <InvoiceStatus />,
+      },
+    ],
   },
   {
     type: "collapse",
@@ -123,48 +192,6 @@ let routes = [
   //   route: "amendment",
   //   component: <Amendment />,
   // },
-  {
-    type: "collapse",
-    name: "Limit Insights",
-    key: "LimitInsights",
-    icon: <Icon fontSize="small">bar_chart</Icon>,
-    route: "limit_insights",
-    component: <LimitInsights />,
-  },
-  {
-    type: "collapse",
-    name: "E-onboarding",
-    key: "E-onboarding",
-    icon: <Icon fontSize="small">gavel</Icon>,
-    route: "E-onboarding",
-    component: <EOnboarding />,
-    children: [
-      {
-        type: "collapse",
-        name: "Initiate Onboarding",
-        key: "AnchorMaker",
-        icon: <Icon fontSize="small">chevron_right</Icon>,
-        route: "E-onboarding/anchor-maker",
-        component: <AnchorMaker />,
-      },
-      {
-        type: "collapse",
-        name: "Anchor Checker",
-        key: "AnchorChecker",
-        icon: <Icon fontSize="small">chevron_right</Icon>,
-        route: "E-onboarding/anchor-checker",
-        component: <AnchorChecker />,
-      },
-      // {
-      //   type: "collapse",
-      //   name: "Draft",
-      //   key: "E-onboardingDraft",
-      //   icon: <Icon fontSize="small">chevron_right</Icon>,
-      //   route: "E-onboarding/draft",
-      //   component: <DraftTab />,
-      // },
-    ],
-  },
 ];
 // Hide the entire E-onboarding parent by default unless the user is allowed.
 // This removes the parent tab (and its children) from the sidebar for other users.
@@ -465,32 +492,5 @@ if (
   routes.push(newData);
   routes.push(newData2);
 }
-
-routes.push(
-  {
-    type: "collapse",
-    name: "Invoice Management",
-    key: "Invoice Management",
-    icon: <Icon fontSize="small">receipt_long</Icon>,
-    route: "invoice_management",
-    component: <InvoiceManagement />,
-  },
-  {
-    type: "collapse",
-    name: "Approve Invoice",
-    key: "Approve Invoice",
-    icon: <Icon fontSize="small">approval</Icon>,
-    route: "approve_invoice",
-    component: <ApproveInvoice />,
-  },
-  {
-    type: "collapse",
-    name: "Invoice Status",
-    key: "Invoice Status",
-    icon: <Icon fontSize="small">fact_check</Icon>,
-    route: "invoice_status",
-    component: <InvoiceStatus />,
-  }
-);
 
 export default routes;

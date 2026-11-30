@@ -49,6 +49,8 @@ function DataTable({
   noEndBorder,
   initialPageIndex,
   onPageChange,
+  isCompact,
+  ...rest
 }) {
   const defaultValue = entriesPerPage.defaultValue ? entriesPerPage.defaultValue : 10;
   const entries = entriesPerPage.entries
@@ -164,9 +166,14 @@ function DataTable({
   const entriesEnd = Math.min(pageSize * (pageIndex + 1), rows.length);
 
   return (
-    <MDBox>
+    <MDBox {...rest}>
       {entriesPerPage || canSearch ? (
-        <MDBox display="flex" justifyContent="space-between" alignItems="center" p={3}>
+        <MDBox
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
+          p={isCompact ? 1.5 : 3}
+        >
           {entriesPerPage && (
             <MDBox display="flex" alignItems="center">
               <Autocomplete
@@ -213,6 +220,7 @@ function DataTable({
                     width={column.width ? column.width : "auto"}
                     align={column.align ? column.align : "left"}
                     sorted={setSortedValue(column)}
+                    isCompact={isCompact}
                   >
                     {column.render("Header")}
                   </DataTableHeadCell>
@@ -230,6 +238,7 @@ function DataTable({
                       key={idx}
                       noBorder={noEndBorder && rows.length - 1 === key}
                       align={cell.column.align ? cell.column.align : "left"}
+                      isCompact={isCompact}
                       {...cell.getCellProps()}
                     >
                       {cell.render("Cell")}
@@ -247,7 +256,7 @@ function DataTable({
         flexDirection={{ xs: "column", sm: "row" }}
         justifyContent="space-between"
         alignItems={{ xs: "flex-start", sm: "center" }}
-        p={!showTotalEntries && pageOptions.length === 1 ? 0 : 3}
+        p={!showTotalEntries && pageOptions.length === 1 ? 0 : isCompact ? 1.5 : 3}
       >
         {showTotalEntries && (
           <MDBox mb={{ xs: 3, sm: 0 }}>
@@ -299,6 +308,7 @@ DataTable.defaultProps = {
   noEndBorder: false,
   initialPageIndex: 0,
   onPageChange: undefined,
+  isCompact: false,
 };
 
 // Typechecking props for the DataTable
@@ -330,6 +340,7 @@ DataTable.propTypes = {
   noEndBorder: PropTypes.bool,
   initialPageIndex: PropTypes.number,
   onPageChange: PropTypes.func,
+  isCompact: PropTypes.bool,
 };
 
 export default DataTable;

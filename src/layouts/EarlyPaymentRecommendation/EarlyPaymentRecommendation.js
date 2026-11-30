@@ -36,11 +36,17 @@ function EarlyPaymentRecommendation() {
           <Grid container spacing={3}>
             <Grid item xs={12}>
               <Card>
-                <MDBox display="flex" justifyContent="space-between" alignItems="center" p={2}>
+                <MDBox
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  p={2}
+                  pb={1}
+                >
                   <MDTypography variant="h6">Early Payment Recommendation</MDTypography>
                   <MDBox display="flex" gap={1} alignItems="center">
                     <MDInput
-                      placeholder="Filter by WI Name / Spoke / Status"
+                      placeholder="Filter by WI Name / Spoke / Invoice / Status"
                       size="small"
                       value={filter}
                       onChange={(e) => setFilter(e.target.value)}
@@ -68,9 +74,9 @@ function EarlyPaymentRecommendation() {
                   </MDBox>
                 </MDBox>
 
-                <MDBox p={2}>
+                <MDBox px={2} pb={2} pt={0}>
                   <DataTable
-                    canSearch
+                    isCompact
                     showTotalEntries
                     table={tableData}
                     entriesPerPage={{ defaultValue: 10, entries: [5, 10, 15, 20] }}

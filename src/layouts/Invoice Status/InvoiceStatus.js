@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import PropTypes from "prop-types";
 import axios from "axios";
 import {
   Alert,
@@ -84,7 +85,7 @@ const showCompactResultPopup = (options) =>
 const getInvoiceKey = (item, index) =>
   item.invoiceNumber ?? item.invoicenumber ?? item.invoiceNo ?? `invoice-${index}`;
 
-function InvoiceStatus() {
+function InvoiceStatus({ showTitle = true }) {
   const [status, setStatus] = useState("All");
   const [filterAnchor, setFilterAnchor] = useState(null);
   const [showFinancingSelect, setShowFinancingSelect] = useState(false);
@@ -419,99 +420,111 @@ function InvoiceStatus() {
     [filteredData, isAllSelected]
   );
 
+  const content = (
+    <MDBox pt={3} pb={3}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <Button
+            variant="contained"
+            disabled={isSubmitting}
+            onClick={() => setShowFinancingSelect((previous) => !previous)}
+            sx={blueButtonSx}
+          >
+            Initiate Financing
+          </Button>
+          {showFinancingSelect && (
+            <FormControl size="small" sx={{ minWidth: 260, backgroundColor: "#ffffff" }}>
+              <InputLabel id="financing-product-label">Financing Product</InputLabel>
+              <Select
+                labelId="financing-product-label"
+                value={financingProduct}
+                label="Financing Product"
+                disabled={isSubmitting}
+                onChange={(event) => handleFinancingProductChange(event.target.value)}
+                sx={{ height: 40 }}
+              >
+                {financingOptions.map((option) => (
+                  <MenuItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          )}
+        </Box>
+        <IconButton
+          aria-label="Filter invoice status"
+          onClick={(event) => setFilterAnchor(event.currentTarget)}
+        >
+          <FilterAltIcon />
+        </IconButton>
+        <Popover
+          open={Boolean(filterAnchor)}
+          anchorEl={filterAnchor}
+          onClose={() => setFilterAnchor(null)}
+          anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+          transformOrigin={{ vertical: "top", horizontal: "right" }}
+        >
+          <Box sx={{ p: 2, minWidth: 190 }}>
+            <FormControl fullWidth size="small">
+              <InputLabel id="invoice-status-filter-label">Status</InputLabel>
+              <Select
+                labelId="invoice-status-filter-label"
+                value={status}
+                label="Status"
+                onChange={(event) => {
+                  setStatus(event.target.value);
+                  setFilterAnchor(null);
+                }}
+              >
+                {statusOptions.map((option) => (
+                  <MenuItem key={option} value={option}>
+                    {option}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </Box>
+        </Popover>
+      </Box>
+
+      {error && <Alert severity="error">Unable to load invoice status data.</Alert>}
+      {isPending ? (
+        <MDTypography variant="button">Loading invoice status...</MDTypography>
+      ) : (
+        <Grid container spacing={3}>
+          <Grid item xs={12}>
+            <Card>
+              <MDBox pt={1}>
+                <DataTable
+                  table={{ columns, rows }}
+                  isSorted={false}
+                  entriesPerPage={false}
+                  showTotalEntries
+                  noEndBorder
+                />
+              </MDBox>
+            </Card>
+          </Grid>
+        </Grid>
+      )}
+    </MDBox>
+  );
+
+  if (!showTitle) {
+    return content;
+  }
+
   return (
     <DashboardLayout>
       <DashboardNavbar />
-      <MDBox pt={3} pb={3}>
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-            <Button
-              variant="contained"
-              disabled={isSubmitting}
-              onClick={() => setShowFinancingSelect((previous) => !previous)}
-              sx={blueButtonSx}
-            >
-              Initiate Financing
-            </Button>
-            {showFinancingSelect && (
-              <FormControl size="small" sx={{ minWidth: 260, backgroundColor: "#ffffff" }}>
-                <InputLabel id="financing-product-label">Financing Product</InputLabel>
-                <Select
-                  labelId="financing-product-label"
-                  value={financingProduct}
-                  label="Financing Product"
-                  disabled={isSubmitting}
-                  onChange={(event) => handleFinancingProductChange(event.target.value)}
-                  sx={{ height: 40 }}
-                >
-                  {financingOptions.map((option) => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            )}
-          </Box>
-          <IconButton
-            aria-label="Filter invoice status"
-            onClick={(event) => setFilterAnchor(event.currentTarget)}
-          >
-            <FilterAltIcon />
-          </IconButton>
-          <Popover
-            open={Boolean(filterAnchor)}
-            anchorEl={filterAnchor}
-            onClose={() => setFilterAnchor(null)}
-            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-            transformOrigin={{ vertical: "top", horizontal: "right" }}
-          >
-            <Box sx={{ p: 2, minWidth: 190 }}>
-              <FormControl fullWidth size="small">
-                <InputLabel id="invoice-status-filter-label">Status</InputLabel>
-                <Select
-                  labelId="invoice-status-filter-label"
-                  value={status}
-                  label="Status"
-                  onChange={(event) => {
-                    setStatus(event.target.value);
-                    setFilterAnchor(null);
-                  }}
-                >
-                  {statusOptions.map((option) => (
-                    <MenuItem key={option} value={option}>
-                      {option}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
-          </Popover>
-        </Box>
-
-        {error && <Alert severity="error">Unable to load invoice status data.</Alert>}
-        {isPending ? (
-          <MDTypography variant="button">Loading invoice status...</MDTypography>
-        ) : (
-          <Grid container spacing={3}>
-            <Grid item xs={12}>
-              <Card>
-                <MDBox pt={1}>
-                  <DataTable
-                    table={{ columns, rows }}
-                    isSorted={false}
-                    entriesPerPage={false}
-                    showTotalEntries
-                    noEndBorder
-                  />
-                </MDBox>
-              </Card>
-            </Grid>
-          </Grid>
-        )}
-      </MDBox>
+      {content}
     </DashboardLayout>
   );
 }
 
 export default InvoiceStatus;
+
+InvoiceStatus.propTypes = {
+  showTitle: PropTypes.bool,
+};

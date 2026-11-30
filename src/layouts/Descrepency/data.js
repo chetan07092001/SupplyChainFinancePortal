@@ -13,9 +13,24 @@ const viewDoc = async (item) => {
   const sID = await useSessionId(); // Make sure to await for the session ID
   console.log(sID + " SID");
 
-  window.open(
-    `https://scfdemo.newgensoftware.net/webdesktop/login/mailloginclient.app?&CalledFrom=OPENWI&pid=${wiName}&wid=1&SessionId=${sID}&UserIndex=27&UserName=vijay&CabinetName=newgenibps`
-  );
+  // Get user type from localStorage
+  const userType = localStorage.getItem("type");
+
+  // Set initial wid based on user type
+  let wid = userType === "Anchor" ? 2 : 1;
+
+  const url = `https://scfdemo.newgensoftware.net/webdesktop/login/mailloginclient.app?&CalledFrom=OPENWI&pid=${wiName}&wid=${wid}&SessionId=${sID}&UserIndex=27&UserName=vijay&CabinetName=newgenibps`;
+
+  const newWindow = window.open(url);
+
+  // If wid=2 didn't open, try with wid=1
+  if (wid === 2 && (!newWindow || newWindow.closed)) {
+    setTimeout(() => {
+      const fallbackUrl = `https://scfdemo.newgensoftware.net/webdesktop/login/mailloginclient.app?&CalledFrom=OPENWI&pid=${wiName}&wid=1&SessionId=${sID}&UserIndex=27&UserName=vijay&CabinetName=newgenibps`;
+      window.open(fallbackUrl);
+    }, 500);
+  }
+
   console.log(item);
 };
 const transformData = (data) => {
@@ -55,7 +70,7 @@ export default function DataTable() {
     queryKey: ["repoData"],
     queryFn: async () => {
       const data = await useFetchScfApi({
-        url: "https://scfdemo.newgensoftware.net:8443/scf/fetchData?activityName=Vendor_Portal",
+        url: "https://scfdemo.newgensoftware.net:8443/scf/fetchDataDescrepancy",
       });
 
       setRows(transformData(data));

@@ -19,13 +19,13 @@ import PropTypes from "prop-types";
 // Material Dashboard 2 React components
 import MDBox from "components/MDBox";
 
-function DataTableBodyCell({ noBorder, align, children }) {
+function DataTableBodyCell({ noBorder, align, children, isCompact }) {
   return (
     <MDBox
       component="td"
       textAlign={align}
-      py={1.5}
-      px={3}
+      py={isCompact ? 0.5 : 1.5}
+      px={isCompact ? 0.75 : 3}
       sx={({ palette: { light }, typography: { size }, borders: { borderWidth } }) => ({
         fontSize: size.sm,
         borderBottom: noBorder ? "none" : `${borderWidth[1]} solid ${light.main}`,
@@ -47,6 +47,7 @@ function DataTableBodyCell({ noBorder, align, children }) {
 DataTableBodyCell.defaultProps = {
   noBorder: false,
   align: "left",
+  isCompact: false,
 };
 
 // Typechecking props for the DataTableBodyCell
@@ -54,6 +55,7 @@ DataTableBodyCell.propTypes = {
   children: PropTypes.node.isRequired,
   noBorder: PropTypes.bool,
   align: PropTypes.oneOf(["left", "right", "center"]),
+  isCompact: PropTypes.bool,
 };
 
 export default DataTableBodyCell;

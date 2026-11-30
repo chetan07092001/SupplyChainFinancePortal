@@ -39,6 +39,7 @@ import EOnboardingChart from "examples/Charts/EOnboardingChart";
 import "animate.css";
 import axios from "axios";
 import { useState, useEffect } from "react";
+import { useFetchScfApi } from "customHook/useFetchScfApi";
 import CustomModal from "layouts/Modal/CustomModal";
 import AnchorModal from "layouts/Modal/AnchorModal";
 import { totalOutstanding } from "layouts/Modal/CustomModal";
@@ -49,7 +50,6 @@ import { useNavigate } from "react-router-dom";
 import CustomCard from "./Card";
 let total = 0;
 let totalOutstandingAmount = totalOutstanding();
-let overDue = "0";
 let outStanding = "5.6M";
 const getData = async () => {
   try {
@@ -109,13 +109,53 @@ const onClickTotal = () => {
 };
 
 const amountShortner = (data) => {
-  const totalAmount = data;
+  const totalAmount = parseFloat(data);
+  if (isNaN(totalAmount) || totalAmount === 0) return data || 0;
   if (totalAmount >= 1000 && totalAmount < 1000000) {
-    return (totalAmount / 1000).toFixed(1) + "k"; // For values in thousands (e.g., 1k, 300k)
+    return (totalAmount / 1000).toFixed(1).replace(/\.0$/, "") + "k"; // For values in thousands (e.g., 1k, 300k)
   } else if (totalAmount >= 1000000) {
-    return (totalAmount / 1000000).toFixed(1) + "M"; // For values in millions (e.g., 1M, 2.5M)
+    return (totalAmount / 1000000).toFixed(1).replace(/\.0$/, "") + "M"; // For values in millions (e.g., 1M, 2.5M)
   }
   return totalAmount;
+};
+
+const isCurrentMonth = (dateValue) => {
+  if (!dateValue) return false;
+
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
+
+  const str = String(dateValue).trim().split(" ")[0];
+  const parts = str.split(/[/.-]/);
+
+  if (parts.length === 3) {
+    let month;
+    let year;
+    if (parts[0].length === 4) {
+      year = parseInt(parts[0], 10);
+      month = parseInt(parts[1], 10) - 1;
+    } else if (parts[2].length === 4 || parts[2].length === 2) {
+      const y = parseInt(parts[2], 10);
+      year = y < 100 ? 2000 + y : y;
+      month = parseInt(parts[1], 10) - 1;
+    } else {
+      const parsedDate = new Date(dateValue);
+      if (!isNaN(parsedDate.getTime())) {
+        return parsedDate.getMonth() === currentMonth && parsedDate.getFullYear() === currentYear;
+      }
+      return false;
+    }
+
+    return month === currentMonth && year === currentYear;
+  }
+
+  const parsedDate = new Date(dateValue);
+  return (
+    !isNaN(parsedDate.getTime()) &&
+    parsedDate.getMonth() === currentMonth &&
+    parsedDate.getFullYear() === currentYear
+  );
 };
 const getTotalDisburseAmount = (data) => {
   const totalAmount = data
@@ -140,6 +180,7 @@ function Dashboard() {
   const [openModal, setOpenModal] = useState(false);
   const [openModal2, setOpenModal2] = useState(false);
   const [cardData, setCardData] = useState([]);
+  const [overDue, setOverDue] = useState("0");
   // const fetchOverDueAndOutstanding = async () => {
   //   const data = await getData2();
   //   console.log(data, "this is card data ");
@@ -174,7 +215,48 @@ function Dashboard() {
         // overDue = data[0].overdue;
       }
     };
+    const fetchOverdueAmount = async () => {
+      try {
+        const data = await useFetchScfApi({
+          url: "https://scfdemo.newgensoftware.net:8443/scf/fetchOutstandingSettlements",
+        });
+        const settlements = Array.isArray(data) ? data : [];
+
+        const overdueItems = settlements.filter((item) => {
+          const days = item.daysRemaining ?? item.daysremaining;
+          return (
+            days !== null &&
+            days !== undefined &&
+            days !== "" &&
+            !isNaN(Number(days)) &&
+            Number(days) === 0
+          );
+        });
+
+        const currentMonthItems = overdueItems.filter((item) => {
+          const dateValue =
+            item.transactionDate || item.transactiondate || item.transDate || item.transdate;
+          return isCurrentMonth(dateValue);
+        });
+
+        const targetItems = currentMonthItems.length > 0 ? currentMonthItems : overdueItems;
+
+        const totalOverdue = targetItems.reduce((sum, item) => {
+          const rawAmount = item.outstandingAmount ?? item.outstandingamount ?? 0;
+          const amount =
+            typeof rawAmount === "number"
+              ? rawAmount
+              : parseFloat(String(rawAmount).replace(/,/g, "")) || 0;
+          return sum + amount;
+        }, 0);
+
+        setOverDue(amountShortner(totalOverdue));
+      } catch (error) {
+        console.error("Error fetching overdue settlements:", error);
+      }
+    };
     fetchOverDueAndOutstanding();
+    fetchOverdueAmount();
     fetchData();
   }, []);
 

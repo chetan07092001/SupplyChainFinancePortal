@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import PropTypes from "prop-types";
 import axios from "axios";
 import { Alert, Box, Button, Card, Grid, Icon, IconButton } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
@@ -58,7 +59,7 @@ const showCompactResultPopup = (options) =>
     },
   });
 
-function ApproveInvoice() {
+function ApproveInvoice({ showTitle = true }) {
   const [selectedRows, setSelectedRows] = useState({});
   const [actionError, setActionError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
@@ -241,54 +242,66 @@ function ApproveInvoice() {
     }
   };
 
+  const content = (
+    <MDBox pt={3} pb={3}>
+      {error && <Alert severity="error">Unable to load invoice approval data.</Alert>}
+      {actionError && <Alert severity="error">{actionError}</Alert>}
+      {isPending ? (
+        <MDTypography variant="button">Loading invoices...</MDTypography>
+      ) : (
+        <Grid container spacing={6}>
+          <Grid item xs={12}>
+            <Card>
+              <MDBox pt={1}>
+                <DataTable
+                  table={{ columns, rows }}
+                  isSorted
+                  entriesPerPage={false}
+                  showTotalEntries
+                  noEndBorder
+                />
+              </MDBox>
+              <Box m={2} display="flex" justifyContent="flex-end" gap={1}>
+                <Button
+                  variant="contained"
+                  startIcon={<Icon>close</Icon>}
+                  disabled={isSaving || selectedInvoices.length === 0}
+                  onClick={() => updateInvoiceStatus("Rejected")}
+                  sx={approvalButtonSx}
+                >
+                  Reject
+                </Button>
+                <Button
+                  variant="contained"
+                  startIcon={<Icon>check</Icon>}
+                  disabled={isSaving || selectedInvoices.length === 0}
+                  onClick={() => updateInvoiceStatus("Approved")}
+                  sx={approvalButtonSx}
+                >
+                  Approve
+                </Button>
+              </Box>
+            </Card>
+          </Grid>
+        </Grid>
+      )}
+    </MDBox>
+  );
+
+  if (!showTitle) {
+    return content;
+  }
+
   return (
     <DashboardLayout>
       <DashboardNavbar />
-      <MDBox pt={3} pb={3}>
-        {error && <Alert severity="error">Unable to load invoice approval data.</Alert>}
-        {actionError && <Alert severity="error">{actionError}</Alert>}
-        {isPending ? (
-          <MDTypography variant="button">Loading invoices...</MDTypography>
-        ) : (
-          <Grid container spacing={6}>
-            <Grid item xs={12}>
-              <Card>
-                <MDBox pt={1}>
-                  <DataTable
-                    table={{ columns, rows }}
-                    isSorted
-                    entriesPerPage={false}
-                    showTotalEntries
-                    noEndBorder
-                  />
-                </MDBox>
-                <Box m={2} display="flex" justifyContent="flex-end" gap={1}>
-                  <Button
-                    variant="contained"
-                    startIcon={<Icon>close</Icon>}
-                    disabled={isSaving || selectedInvoices.length === 0}
-                    onClick={() => updateInvoiceStatus("Rejected")}
-                    sx={approvalButtonSx}
-                  >
-                    Reject
-                  </Button>
-                  <Button
-                    variant="contained"
-                    startIcon={<Icon>check</Icon>}
-                    disabled={isSaving || selectedInvoices.length === 0}
-                    onClick={() => updateInvoiceStatus("Approved")}
-                    sx={approvalButtonSx}
-                  >
-                    Approve
-                  </Button>
-                </Box>
-              </Card>
-            </Grid>
-          </Grid>
-        )}
-      </MDBox>
+      {content}
     </DashboardLayout>
   );
 }
 
 export default ApproveInvoice;
+
+ApproveInvoice.propTypes = {
+  showTitle: PropTypes.bool,
+};

@@ -103,13 +103,13 @@ function Tables() {
         {
           Header: "Wi Name",
           accessor: "proccessinstanceid",
-          width: "20%",
+          width: "35%",
           align: "left",
         },
 
-        { Header: "Spoke Name", accessor: "vendorname", width: "15%", align: "left" },
-        { Header: "Anchor Name", accessor: "anchorname", width: "15%", align: "left" },
-        { Header: "View", accessor: "view", width: "5%", align: "center" },
+        { Header: "Spoke Name", accessor: "vendorname", width: "25%", align: "left" },
+        { Header: "Anchor Name", accessor: "anchorname", width: "30%", align: "left" },
+        { Header: "View", accessor: "view", width: "10%", align: "center" },
       ],
 
       rows: rowData,
@@ -182,6 +182,7 @@ function Tables() {
                   entriesPerPage={false}
                   showTotalEntries={true}
                   noEndBorder
+                  isCompact={true}
                 />
               </MDBox>
             </Card>

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import PropTypes from "prop-types";
 import { Box, Button, Card, Grid } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import DownloadIcon from "@mui/icons-material/Download";
@@ -21,7 +22,7 @@ const blueButtonSx = {
   "& .MuiButton-startIcon": { color: "#ffffff" },
 };
 
-function InvoiceManagement() {
+function InvoiceManagement({ showTitle = true }) {
   const {
     columns,
     rows,
@@ -55,79 +56,91 @@ function InvoiceManagement() {
     XLSX.writeFile(workbook, "InvoiceTemplate.xlsx");
   };
 
+  const content = (
+    <MDBox pt={3} pb={3}>
+      <Grid container spacing={6}>
+        <Grid item xs={12} mb={3}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              mb: 3,
+            }}
+          >
+            <Button
+              variant="contained"
+              onClick={downloadTemplate}
+              startIcon={<DownloadIcon />}
+              sx={{ ...blueButtonSx, height: 40 }}
+            >
+              Download
+            </Button>
+            <Button
+              component="label"
+              variant="contained"
+              disabled={loading}
+              startIcon={<CloudUploadIcon />}
+              sx={{ ...blueButtonSx, height: 40 }}
+            >
+              Upload Files
+              <input hidden type="file" accept=".xlsx,.xls" onChange={handleFileUpload} />
+            </Button>
+          </Box>
+          <Card>
+            <MDBox
+              m={2}
+              p={0}
+              sx={{
+                display: "flex",
+                flexDirection: "row-reverse",
+                minWidth: 300,
+                height: "15%",
+              }}
+            >
+              <Box sx={{ minWidth: 120 }} />
+            </MDBox>
+            <MDBox pt={1}>
+              <DataTable
+                table={{ columns, rows }}
+                isSorted
+                entriesPerPage={false}
+                showTotalEntries
+                noEndBorder
+              />
+            </MDBox>
+            <Box m={2} sx={{ display: "flex", flexDirection: "row-reverse" }}>
+              <Button
+                variant="contained"
+                onClick={submitData}
+                disabled={
+                  loading || (uploadedCount != null ? uploadedCount === 0 : rows.length === 0)
+                }
+                sx={{ ...blueButtonSx, height: 40 }}
+              >
+                Send for approval
+              </Button>
+            </Box>
+          </Card>
+        </Grid>
+      </Grid>
+    </MDBox>
+  );
+
+  if (!showTitle) {
+    return content;
+  }
+
   return (
     <DashboardLayout>
       <DashboardNavbar />
-      <MDBox pt={3} pb={3}>
-        <Grid container spacing={6}>
-          <Grid item xs={12} mb={3}>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                mb: 3,
-              }}
-            >
-              <Button
-                variant="contained"
-                onClick={downloadTemplate}
-                startIcon={<DownloadIcon />}
-                sx={{ ...blueButtonSx, height: 40 }}
-              >
-                Download
-              </Button>
-              <Button
-                component="label"
-                variant="contained"
-                disabled={loading}
-                startIcon={<CloudUploadIcon />}
-                sx={{ ...blueButtonSx, height: 40 }}
-              >
-                Upload Files
-                <input hidden type="file" accept=".xlsx,.xls" onChange={handleFileUpload} />
-              </Button>
-            </Box>
-            <Card>
-              <MDBox
-                m={2}
-                p={0}
-                sx={{
-                  display: "flex",
-                  flexDirection: "row-reverse",
-                  minWidth: 300,
-                  height: "15%",
-                }}
-              >
-                <Box sx={{ minWidth: 120 }} />
-              </MDBox>
-              <MDBox pt={1}>
-                <DataTable
-                  table={{ columns, rows }}
-                  isSorted
-                  entriesPerPage={false}
-                  showTotalEntries
-                  noEndBorder
-                />
-              </MDBox>
-              <Box m={2} sx={{ display: "flex", flexDirection: "row-reverse" }}>
-                <Button
-                  variant="contained"
-                  onClick={submitData}
-                  disabled={
-                    loading || (uploadedCount != null ? uploadedCount === 0 : rows.length === 0)
-                  }
-                  sx={{ ...blueButtonSx, height: 40 }}
-                >
-                  Send for approval
-                </Button>
-              </Box>
-            </Card>
-          </Grid>
-        </Grid>
-      </MDBox>
+      {content}
     </DashboardLayout>
   );
 }
 
 export default InvoiceManagement;
+
+InvoiceManagement.propTypes = {
+  showTitle: PropTypes.bool,
+};
