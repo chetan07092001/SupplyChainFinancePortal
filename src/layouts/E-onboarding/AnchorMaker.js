@@ -112,7 +112,7 @@ export default function AnchorMaker({ showTitle = true }) {
               disableFocusRipple
               onClick={initiateOnboarding}
               variant="gradient"
-              style={{ backgroundColor: "#008533", color: "white" }}
+              style={{ backgroundColor: "rgb(98, 110, 173)", color: "white" }}
               sx={{
                 backgroundColor: "lightcoral",
                 "&:hover": {

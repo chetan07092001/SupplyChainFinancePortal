@@ -133,7 +133,17 @@ function Sidenav({ color, brand, brandName, routes, ...rest }) {
     setExpandedParents((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const renderRoutes = routes.map((route) => {
+  // Filter routes based on user type (Vendor users should not see E-Onboarding)
+  const userType = localStorage.getItem("type");
+  const isVendor = userType === "Vendor";
+  const filteredRoutes = routes.filter((route) => {
+    if (isVendor && route.key === "E-onboarding") {
+      return false; // Hide E-Onboarding for Vendor users
+    }
+    return true;
+  });
+
+  const renderRoutes = filteredRoutes.map((route) => {
     const { type, name, icon, title, noCollapse, key, href, route: routePath, children } = route;
     let returnValue;
 
@@ -293,7 +303,7 @@ function Sidenav({ color, brand, brandName, routes, ...rest }) {
             onClick={uploadInvoice}
             fullWidth
             variant="gradient"
-            style={{ backgroundColor: "#008533", color: "white" }}
+            style={{ backgroundColor: "#073d8d", color: "white" }}
             sx={{
               backgroundColor: "lightcoral",
               "&:hover": {
@@ -301,7 +311,7 @@ function Sidenav({ color, brand, brandName, routes, ...rest }) {
               },
             }}
           >
-            Upload new Invoice
+            Request Financing
           </MDButton>
         </MDBox>
       </SidenavRoot>

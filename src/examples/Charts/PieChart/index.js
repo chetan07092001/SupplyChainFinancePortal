@@ -14,12 +14,14 @@ Coded by www.creative-tim.com
 */
 
 import { useState, useEffect } from "react";
+import PropTypes from "prop-types";
 import { Doughnut } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import Card from "@mui/material/Card";
 import MDBox from "components/MDBox";
 import MDTypography from "components/MDTypography";
 import axios from "axios";
+
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const centerTextPlugin = {
@@ -52,8 +54,16 @@ const centerTextPlugin = {
   },
 };
 
-function PieChart() {
+function PieChart({ chartHeight }) {
   const [value, setValue] = useState([0, 0, 0]);
+  const userType = localStorage.getItem("type");
+  const isVendor = userType === "Vendor";
+
+  const defaultHeight = isVendor ? "344px" : "130px";
+  const containerHeight = chartHeight || defaultHeight;
+
+  const containerWidth = isVendor ? "50%" : "460px";
+
   useEffect(() => {
     let mounted = true;
     async function fetchData() {
@@ -114,16 +124,22 @@ function PieChart() {
     datasets: [
       {
         data: displayedData,
-        backgroundColor: ["#042218", "#EF4545", "#008533"],
+        backgroundColor: ["#f5d520", "#EF4545", "#626EAD"],
         borderWidth: 1,
       },
     ],
   };
   // make it a doughnut with a visible cutout (smaller cutout => thicker arc)
+  // For Vendor users, show full circular chart; otherwise show semicircular chart
   if (data && data.datasets && data.datasets[0]) {
-    data.datasets[0].cutout = "50%";
-    // data.datasets[0].borderWidth = 2;
-    // data.datasets[0].borderColor = "#ffffff";
+    if (userType === "Vendor") {
+      // Full circular chart for Vendor
+      data.datasets[0].cutout = "0%";
+      // Don't set rotation/circumference for full circle
+    } else {
+      // Semicircular chart for non-Vendor
+      data.datasets[0].cutout = "50%";
+    }
   }
 
   // Use numeric radians for rotation/circumference and override legend click
@@ -145,8 +161,8 @@ function PieChart() {
   };
 
   const options = {
-    rotation: "-90",
-    circumference: "180",
+    rotation: userType === "Vendor" ? "0" : "-90",
+    circumference: userType === "Vendor" ? "360" : "180",
     maintainAspectRatio: false,
     plugins: {
       legend: {
@@ -199,14 +215,7 @@ function PieChart() {
                 ctx.chart.data._originalCounts &&
                 ctx.chart.data._originalCounts[ctx.dataIndex]) ||
               ctx.raw;
-            const total =
-              (ctx.chart &&
-                ctx.chart.data &&
-                ctx.chart.data._originalCounts &&
-                ctx.chart.data._originalCounts.reduce((a, b) => a + b, 0)) ||
-              ctx.dataset.data.reduce((a, b) => a + b, 0);
-            const pct = total ? ((original / total) * 100).toFixed(1) : 0;
-            return `${label}: ${original} (${pct}%)`;
+            return `${label}: ${Math.round(original)}`;
           },
         },
       },
@@ -239,8 +248,8 @@ function PieChart() {
       </MDBox>
       <div
         style={{
-          width: "460px",
-          height: "130px",
+          width: containerWidth,
+          height: containerHeight,
           margin: "auto",
           textAlign: "center",
         }}
@@ -250,5 +259,13 @@ function PieChart() {
     </Card>
   );
 }
+
+PieChart.propTypes = {
+  chartHeight: PropTypes.string,
+};
+
+PieChart.defaultProps = {
+  chartHeight: null,
+};
 
 export default PieChart;

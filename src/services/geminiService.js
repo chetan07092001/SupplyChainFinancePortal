@@ -464,8 +464,9 @@ export async function processNexusIntent(
     return {
       type: "DOCUMENT_EXTRACTED",
       invoices: docResult.invoices,
-      message: `Extracted ${docResult.invoices.length} invoice(s) from document '${fileData.fileName || "uploaded file"
-        }'.`,
+      message: `Extracted ${docResult.invoices.length} invoice(s) from document '${
+        fileData.fileName || "uploaded file"
+      }'.`,
     };
   }
 
@@ -622,8 +623,9 @@ OUTPUT JSON FORMAT:
 
     return {
       type: "CHAT",
-      message: `I encountered an issue processing your request: ${error.message || "Please try again."
-        }`,
+      message: `I encountered an issue processing your request: ${
+        error.message || "Please try again."
+      }`,
       entities: {},
     };
   }

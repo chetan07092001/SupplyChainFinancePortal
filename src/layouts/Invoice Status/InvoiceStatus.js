@@ -38,12 +38,12 @@ const FINANCING_PRODUCTS = [
 ];
 
 const blueButtonSx = {
-  backgroundColor: "#292075",
+  backgroundColor: "rgb(98, 110, 173)",
   color: "#ffffff",
   height: 40,
-  "&:hover": { backgroundColor: "#21185f" },
+  "&:hover": { backgroundColor: "rgb(98, 110, 173)" },
   "&.Mui-disabled": {
-    backgroundColor: "#292075 !important",
+    backgroundColor: "rgb(98, 110, 173) !important",
     color: "#ffffff !important",
     opacity: 0.7,
   },
@@ -415,7 +415,7 @@ function InvoiceStatus({ showTitle = true }) {
       { Header: "Invoice Amount", accessor: "invoiceAmount", align: "right" },
       { Header: "Email ID", accessor: "emailId", align: "left" },
       { Header: "Financing Status", accessor: "financingStatus", align: "center" },
-      { Header: "Invoice Status", accessor: "invoiceStatus", align: "center" },
+      { Header: "", accessor: "invoiceStatus", align: "center" },
     ],
     [filteredData, isAllSelected]
   );

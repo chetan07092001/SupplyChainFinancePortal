@@ -11,11 +11,11 @@ import InvoiceData from "layouts/Invoice/data";
 import * as XLSX from "xlsx";
 
 const blueButtonSx = {
-  backgroundColor: "#292075",
+  backgroundColor: "rgb(98, 110, 173)",
   color: "#ffffff",
-  "&:hover": { backgroundColor: "#21185f" },
+  "&:hover": { backgroundColor: "rgb(98, 110, 173)" },
   "&.Mui-disabled": {
-    backgroundColor: "#292075 !important",
+    backgroundColor: "rgb(98, 110, 173) !important",
     color: "#ffffff !important",
     opacity: 0.6,
   },

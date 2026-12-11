@@ -269,6 +269,9 @@ function Dashboard() {
     }
   };
 
+  const isVendor = localStorage.getItem("type") === "Vendor";
+  const chartHeight = isVendor ? "344px" : "130px";
+
   return (
     <DashboardLayout>
       <DashboardNavbar />
@@ -392,11 +395,13 @@ function Dashboard() {
             </Grid>
             <Grid item xs={12} md={6} lg={6}>
               <MDBox mb={1}>
-                <PieChart color="dark" />
+                <PieChart chartHeight={chartHeight} />
               </MDBox>
-              <MDBox mb={1}>
-                <EOnboardingChart />
-              </MDBox>
+              {!isVendor && (
+                <MDBox mb={1}>
+                  <EOnboardingChart />
+                </MDBox>
+              )}
             </Grid>
           </Grid>
         </MDBox>

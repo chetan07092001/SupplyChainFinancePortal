@@ -212,6 +212,12 @@ if (!eOnboardingAllowed.includes(currentUser)) {
   routes = routes.filter((r) => r.key !== "E-onboarding");
 }
 
+// Hide E-Onboarding for Vendor type users
+const userType = localStorage.getItem("type");
+if (userType === "Vendor") {
+  routes = routes.filter((r) => r.key !== "E-onboarding");
+}
+
 // Keep existing per-child restrictions (harmless if parent was removed)
 const anchorCheckerAllowed = ["ethan", "emma", "noha", "grace", "leo"];
 const _currentUser = (localStorage.getItem("username") || "").toLowerCase();

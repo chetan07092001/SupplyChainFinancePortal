@@ -74,8 +74,11 @@ const viewDoc = async (item) => {
   console.log(item);
 };
 
-const transformData = (data) =>
-  data.map((item, idx) =>
+const transformData = (data) => {
+  const userType = localStorage.getItem("type");
+  const isVendor = userType === "Vendor";
+
+  return data.map((item, idx) =>
     Object.fromEntries(
       Object.entries({
         sno: idx + 1,
@@ -95,7 +98,7 @@ const transformData = (data) =>
         daysRemaining: item.daysRemaining != null ? item.daysRemaining : "-",
         transactionDate: item.transactionDate || "-",
         status: item.status || "-",
-        view: "view",
+        ...(isVendor ? {} : { view: "view" }), // Only add view field for non-Vendor users
       }).map(([key, value]) => {
         if (key === "view") {
           return [
@@ -132,26 +135,40 @@ const transformData = (data) =>
       })
     )
   );
+};
 
-const COLUMNS = [
-  { Header: "S.No", accessor: "sno", width: "4%", align: "left" },
-  { Header: "WI NAME", accessor: "winame", width: "13%", align: "left" },
-  { Header: "SPOKE NAME", accessor: "spokeName", width: "9%", align: "left" },
-  { Header: "SPOKE CODE", accessor: "spokeCode", width: "8%", align: "left" },
-  { Header: "INVOICE NUMBER", accessor: "invoiceNumber", width: "9%", align: "left" },
-  { Header: "REFERENCE NO.", accessor: "referenceNo", width: "11%", align: "left" },
-  {
-    Header: "SETTLEMENT REF. NO.",
-    accessor: "settlementReferenceNo",
-    width: "13%",
-    align: "left",
-  },
-  { Header: "OUTSTANDING AMOUNT", accessor: "outstandingAmount", width: "9%", align: "left" },
-  { Header: "DAYS REMAINING", accessor: "daysRemaining", width: "6%", align: "left" },
-  { Header: "TRANSACTION DATE", accessor: "transactionDate", width: "8%", align: "left" },
-  { Header: "STATUS", accessor: "status", width: "6%", align: "left" },
-  { Header: "VIEW", accessor: "view", width: "4%", align: "center" },
-];
+const getColumns = () => {
+  const baseColumns = [
+    { Header: "S.No", accessor: "sno", width: "4%", align: "left" },
+    { Header: "WI NAME", accessor: "winame", width: "13%", align: "left" },
+    { Header: "SPOKE NAME", accessor: "spokeName", width: "9%", align: "left" },
+    { Header: "SPOKE CODE", accessor: "spokeCode", width: "8%", align: "left" },
+    { Header: "INVOICE NUMBER", accessor: "invoiceNumber", width: "9%", align: "left" },
+    { Header: "REFERENCE NO.", accessor: "referenceNo", width: "11%", align: "left" },
+    {
+      Header: "SETTLEMENT REF. NO.",
+      accessor: "settlementReferenceNo",
+      width: "13%",
+      align: "left",
+    },
+    { Header: "OUTSTANDING AMOUNT", accessor: "outstandingAmount", width: "9%", align: "left" },
+    { Header: "DAYS REMAINING", accessor: "daysRemaining", width: "6%", align: "left" },
+    { Header: "TRANSACTION DATE", accessor: "transactionDate", width: "8%", align: "left" },
+    { Header: "STATUS", accessor: "status", width: "6%", align: "left" },
+  ];
+
+  // Hide VIEW column for Vendor users
+  const userType = localStorage.getItem("type");
+  const isVendor = userType === "Vendor";
+
+  if (!isVendor) {
+    baseColumns.push({ Header: "VIEW", accessor: "view", width: "4%", align: "center" });
+  }
+
+  return baseColumns;
+};
+
+const COLUMNS = getColumns();
 
 export default function DataTable() {
   const [sourceData, setSourceData] = useState([]);

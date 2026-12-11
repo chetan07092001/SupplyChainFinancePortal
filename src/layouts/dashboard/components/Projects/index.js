@@ -64,17 +64,24 @@ const kpiCardStyle = {
   },
 };
 
-const transformData = (data) => {
-  return data.map((item) =>
-    Object.fromEntries(
+const transformData = (data, isVendor) => {
+  return data.map((item) => {
+    const transformedItem = Object.fromEntries(
       Object.entries(item).map(([key, value]) => [
         key,
         <MDTypography key={key} variant="caption" color="text" fontWeight="medium">
           {value}
         </MDTypography>,
       ])
-    )
-  );
+    );
+
+    // For Vendor users, remove the action column if it exists
+    if (isVendor && transformedItem.action) {
+      delete transformedItem.action;
+    }
+
+    return transformedItem;
+  });
 };
 
 let header;
@@ -88,24 +95,56 @@ if (localStorage.getItem("type") == "Anchor") {
 }
 
 function data(rowData) {
-  return {
-    columns: [
-      {
-        Header: "Reference Number",
-        accessor: "transactionrefnum",
-        width: "10%",
-        align: "left",
-      },
+  const userType = localStorage.getItem("type");
+  const isVendor = userType === "Vendor";
+  console.log("USER TYPE:", userType, "IS_VENDOR:", isVendor); // DEBUG LOG
 
-      { Header: name, accessor: header, align: "left" },
-      { Header: "Invoice Number", accessor: "invoicenumber", width: "15%", align: "left" },
-      { Header: "Invoice Date", accessor: "invoicedate", align: "left" },
-      { Header: "Invoice Amount", accessor: "invoiceamount", align: "left" },
-      { Header: "Due Date", accessor: "duedate", align: "left" },
-      { Header: "Disburse Amount", accessor: "disburseamount", align: "left" },
-      { Header: "Disburse Date", accessor: "disbursedate", align: "left" },
-    ],
-    rows: transformData(rowData),
+  const baseColumns = [
+    {
+      Header: "Reference Number",
+      accessor: "transactionrefnum",
+      width: "10%",
+      align: "left",
+    },
+
+    { Header: name, accessor: header, align: "left" },
+    { Header: "Invoice Number", accessor: "invoicenumber", width: "15%", align: "left" },
+    { Header: "Invoice Date", accessor: "invoicedate", align: "left" },
+    { Header: "Invoice Amount", accessor: "invoiceamount", align: "left" },
+    { Header: "Due Date", accessor: "duedate", align: "left" },
+    { Header: "Disburse Amount", accessor: "disburseamount", align: "left" },
+    { Header: "Disburse Date", accessor: "disbursedate", align: "left" },
+  ];
+
+  if (!isVendor) {
+    console.log("ADDING VIEW COLUMN - NOT A VENDOR"); // DEBUG LOG
+    baseColumns.push({
+      Header: "View",
+      accessor: "action",
+      align: "center",
+    });
+  } else {
+    console.log("NOT ADDING VIEW COLUMN - IS A VENDOR"); // DEBUG LOG
+  }
+
+  let transformedRows = transformData(rowData, isVendor);
+
+  // For Vendor, completely remove the action accessor from rows
+  if (isVendor) {
+    transformedRows = transformedRows.map((row) => {
+      const newRow = { ...row };
+      delete newRow.action;
+      return newRow;
+    });
+  }
+
+  console.log(
+    "COLUMNS:",
+    baseColumns.map((col) => col.Header)
+  ); // DEBUG LOG
+  return {
+    columns: baseColumns,
+    rows: transformedRows,
   };
 }
 
@@ -242,37 +281,37 @@ function Projects({ rowData }) {
           <MDButton
             style={{
               color: "white",
-              backgroundColor: "#008533",
+              backgroundColor: "#626EAD",
               marginRight: "20px",
             }}
             sx={{
-              background: "#008533", // blue → purple
+              background: "#626EAD", // blue → purple
               color: "white",
               transition: "transform 0.3s, box-shadow 0.3s",
               "&:hover": {
-                background: "#0d9441", // slightly darker hover gradient
+                background: "#626EAD", // slightly darker hover gradient
                 transform: "scale(1.05)", // Scale up the button
                 boxShadow: "0 2px 5px #022907",
               },
             }}
             onClick={uploadInvoice}
           >
-            Upload New Invoice
+            Request Financing
           </MDButton>
           <MDButton
             onClick={getExcelSheet}
             style={{
-              backgroundColor: "#008533",
+              backgroundColor: "#626EAD",
               color: "white",
               height: "5px",
               width: "5px",
             }}
             sx={{
-              background: "#008533", // blue → purple
+              background: "#626EAD", // blue → purple
               color: "white",
               transition: "transform 0.3s, box-shadow 0.3s",
               "&:hover": {
-                background: "#0d9441", // slightly darker hover gradient
+                background: "#626EAD", // slightly darker hover gradient
                 transform: "scale(1.05)", // Scale up the button
                 boxShadow: "0 2px 5px #022907",
               },

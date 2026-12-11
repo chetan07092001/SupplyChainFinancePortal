@@ -15,14 +15,14 @@ import MDBox from "components/MDBox";
 import MDTypography from "components/MDTypography";
 import { fetchRepaymentRecommendation } from "./data";
 
-const NAVY = "#0b2a66";
+const NAVY = "#F7F7FB";
 const BLUE = "#1769e0";
 const GREEN = "#1aa260";
 const ORANGE = "#f79009";
 
 const headCellStyle = {
   backgroundColor: NAVY,
-  color: "#ffffff !important",
+  color: "#000000 !important",
   fontSize: "0.74rem",
   fontWeight: 700,
   textAlign: "center",

@@ -1287,9 +1287,9 @@ export function AskAIChatbot({
                 borderRadius: "9999px",
                 fontSize: "11px",
                 fontWeight: isActive ? "700" : "500",
-                backgroundColor: isActive ? "#004831" : "#ffffff",
+                backgroundColor: isActive ? "#1e3a8a" : "#ffffff",
                 color: isActive ? "#ffffff" : "#475569",
-                border: isActive ? "1px solid #004831" : "1px solid #cbd5e1",
+                border: isActive ? "1px solid #1e3a8a" : "1px solid #cbd5e1",
                 cursor: "pointer",
                 whiteSpace: "nowrap",
                 display: "flex",
@@ -1321,8 +1321,8 @@ export function AskAIChatbot({
             borderRadius: "9999px",
             fontSize: "11px",
             fontWeight: "600",
-            backgroundColor: "#ecfdf5",
-            color: "#065f46",
+            backgroundColor: "#eff6ff",
+            color: "#1e3a8a",
             border: "1px dashed #6ee7b7",
             cursor: "pointer",
             display: "flex",
@@ -1373,12 +1373,12 @@ export function AskAIChatbot({
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: "11px", fontWeight: "700", color: "#004831" }}>
+          <span style={{ fontSize: "11px", fontWeight: "700", color: "#1e3a8a" }}>
             {isBatch
               ? `BATCH CASE: ${batchTxns.length} Invoices for ${txn.vendor.name || "Vendor"}`
               : `TRANSACTION: ${txn.requestId}`}
           </span>
-          <span style={{ fontSize: "10px", color: "#059669", fontWeight: "600" }}>
+          <span style={{ fontSize: "10px", color: "#2563eb", fontWeight: "600" }}>
             Status: {txn.status.replace(/_/g, " ")}
           </span>
         </div>
@@ -1404,7 +1404,7 @@ export function AskAIChatbot({
           </div>
           <div>
             <span style={{ color: "#94a3b8" }}>Program:</span>{" "}
-            <strong style={{ color: txn.program.name || txn.program.id ? "#047857" : "#dc2626" }}>
+            <strong style={{ color: txn.program.name || txn.program.id ? "#1d4ed8" : "#dc2626" }}>
               {txn.program.name || txn.program.id || "Missing"}
             </strong>
           </div>
@@ -1422,7 +1422,7 @@ export function AskAIChatbot({
               </div>
               <div>
                 <span style={{ color: "#94a3b8" }}>Total Financed:</span>{" "}
-                <strong style={{ color: "#047857" }}>
+                <strong style={{ color: "#1d4ed8" }}>
                   {txn.invoice.currency} {totalDiscount.toLocaleString("en-US")}
                 </strong>
               </div>
@@ -1490,10 +1490,10 @@ export function AskAIChatbot({
                 <div>
                   <strong>#{t.invoice.number}</strong> • {t.invoice.date}
                 </div>
-                <div style={{ color: "#004831", fontWeight: "600" }}>
+                <div style={{ color: "#1e3a8a", fontWeight: "600" }}>
                   {t.invoice.currency} {Number(t.invoice.amount).toLocaleString("en-US")}
                   {t.invoice.discountAmount !== null && (
-                    <span style={{ color: "#047857", marginLeft: "0.5rem" }}>
+                    <span style={{ color: "#1d4ed8", marginLeft: "0.5rem" }}>
                       (Disc: {t.invoice.currency}{" "}
                       {Number(t.invoice.discountAmount).toLocaleString("en-US")})
                     </span>
@@ -1545,9 +1545,9 @@ export function AskAIChatbot({
                   onClick={() => handleSendMessage(undefined, undefined, `Use program ${prog}`)}
                   style={{
                     padding: "0.3rem 0.625rem",
-                    backgroundColor: "#ecfdf5",
+                    backgroundColor: "#eff6ff",
                     border: "1px solid #a7f3d0",
-                    color: "#065f46",
+                    color: "#1e3a8a",
                     fontSize: "11px",
                     fontWeight: "600",
                     borderRadius: "6px",
@@ -1603,7 +1603,7 @@ export function AskAIChatbot({
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: "12px", fontWeight: "700", color: "#004831" }}>
+          <span style={{ fontSize: "12px", fontWeight: "700", color: "#1e3a8a" }}>
             ✓ Verified Loan Booking Request{isBatch ? ` (${batchTxns.length} Invoices)` : ""}
           </span>
           <span
@@ -1637,7 +1637,7 @@ export function AskAIChatbot({
           </div>
           <div>
             <span style={{ color: "#94a3b8" }}>Program:</span>{" "}
-            <strong style={{ color: "#047857" }}>{txn.program.name || txn.program.id}</strong>
+            <strong style={{ color: "#1d4ed8" }}>{txn.program.name || txn.program.id}</strong>
           </div>
           {isBatch ? (
             <>
@@ -1653,7 +1653,7 @@ export function AskAIChatbot({
               </div>
               <div>
                 <span style={{ color: "#94a3b8" }}>Total Financed (Discount):</span>{" "}
-                <strong style={{ color: "#047857" }}>
+                <strong style={{ color: "#1d4ed8" }}>
                   {txn.invoice.currency} {totalDiscount.toLocaleString("en-US")}
                 </strong>
               </div>
@@ -1675,7 +1675,7 @@ export function AskAIChatbot({
               </div>
               <div>
                 <span style={{ color: "#94a3b8" }}>Financed (Discount):</span>{" "}
-                <strong style={{ color: "#047857" }}>
+                <strong style={{ color: "#1d4ed8" }}>
                   {txn.invoice.currency}{" "}
                   {Number(txn.invoice.discountAmount).toLocaleString("en-US")}
                 </strong>
@@ -1713,10 +1713,10 @@ export function AskAIChatbot({
                 <div>
                   <strong>#{t.invoice.number}</strong> • {t.invoice.date}
                 </div>
-                <div style={{ color: "#004831", fontWeight: "600" }}>
+                <div style={{ color: "#1e3a8a", fontWeight: "600" }}>
                   {t.invoice.currency} {Number(t.invoice.amount).toLocaleString("en-US")}
                   {t.invoice.discountAmount !== null && (
-                    <span style={{ color: "#047857", marginLeft: "0.5rem" }}>
+                    <span style={{ color: "#1d4ed8", marginLeft: "0.5rem" }}>
                       (Disc: {t.invoice.currency}{" "}
                       {Number(t.invoice.discountAmount).toLocaleString("en-US")})
                     </span>
@@ -1734,7 +1734,7 @@ export function AskAIChatbot({
             disabled={isLoading}
             style={{
               padding: "0.75rem",
-              backgroundColor: "#004831",
+              backgroundColor: "#1e3a8a",
               color: "#ffffff",
               borderRadius: "0.625rem",
               fontWeight: "700",
@@ -1826,7 +1826,7 @@ export function AskAIChatbot({
             disabled={currentOtp.length !== 6 || isLoading}
             style={{
               padding: "0.625rem 1rem",
-              backgroundColor: "#004831",
+              backgroundColor: "#1e3a8a",
               color: "#ffffff",
               borderRadius: "0.5rem",
               fontWeight: "700",
@@ -1886,9 +1886,9 @@ export function AskAIChatbot({
                 onClick={() => setActiveRequestId(rId)}
                 style={{
                   padding: "0.25rem 0.5rem",
-                  backgroundColor: "#ecfdf5",
+                  backgroundColor: "#eff6ff",
                   border: "1px solid #a7f3d0",
-                  color: "#065f46",
+                  color: "#1e3a8a",
                   borderRadius: "4px",
                   fontSize: "10px",
                   fontWeight: "600",
@@ -1926,15 +1926,15 @@ export function AskAIChatbot({
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: "11px", fontWeight: "700", color: "#004831" }}>
+          <span style={{ fontSize: "11px", fontWeight: "700", color: "#1e3a8a" }}>
             Available Financing Programs
           </span>
           {vendorName && (
             <span
               style={{
                 fontSize: "10px",
-                color: "#065f46",
-                backgroundColor: "#ecfdf5",
+                color: "#1e3a8a",
+                backgroundColor: "#eff6ff",
                 border: "1px solid #a7f3d0",
                 padding: "0.15rem 0.45rem",
                 borderRadius: "4px",
@@ -1953,9 +1953,9 @@ export function AskAIChatbot({
               onClick={() => handleSendMessage(undefined, undefined, `Use program ${prog}`)}
               style={{
                 padding: "0.3rem 0.625rem",
-                backgroundColor: "#ecfdf5",
+                backgroundColor: "#eff6ff",
                 border: "1px solid #a7f3d0",
-                color: "#065f46",
+                color: "#1e3a8a",
                 fontSize: "11px",
                 fontWeight: "600",
                 borderRadius: "6px",
@@ -2049,15 +2049,15 @@ export function AskAIChatbot({
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: "12px", fontWeight: "700", color: "#004831" }}>
+          <span style={{ fontSize: "12px", fontWeight: "700", color: "#1e3a8a" }}>
             📋 Transaction Information
           </span>
           <span
             style={{
               fontSize: "11px",
               fontWeight: "600",
-              color: "#065f46",
-              backgroundColor: "#ecfdf5",
+              color: "#1e3a8a",
+              backgroundColor: "#eff6ff",
               padding: "0.15rem 0.5rem",
               borderRadius: "12px",
               border: "1px solid #a7f3d0",
@@ -2088,8 +2088,8 @@ export function AskAIChatbot({
               <span
                 style={{
                   fontSize: "10px",
-                  color: "#065f46",
-                  backgroundColor: "#ecfdf5",
+                  color: "#1e3a8a",
+                  backgroundColor: "#eff6ff",
                   border: "1px solid #a7f3d0",
                   padding: "0.2rem 0.5rem",
                   borderRadius: "4px",
@@ -2241,7 +2241,7 @@ export function AskAIChatbot({
                           style={{
                             padding: "0.5rem 0.75rem",
                             fontWeight: "600",
-                            color: "#059669",
+                            color: "#2563eb",
                           }}
                         >
                           {formatCurrency(disburseAmt)}
@@ -2253,7 +2253,7 @@ export function AskAIChatbot({
                             style={{
                               padding: "0.15rem 0.4rem",
                               borderRadius: "4px",
-                              backgroundColor: "#f0fdf4",
+                              backgroundColor: "#f0f9ff",
                               border: "1px solid #bbf7d0",
                               color: "#166534",
                               fontSize: "10px",
@@ -2321,7 +2321,7 @@ export function AskAIChatbot({
               key={`${lineKey}-b-${tokenIdx++}`}
               style={{
                 fontWeight: 700,
-                color: isUser ? "#ffffff" : "#004831",
+                color: isUser ? "#ffffff" : "#1e3a8a",
               }}
             >
               {boldText}
@@ -2406,7 +2406,7 @@ export function AskAIChatbot({
       <div
         style={{
           padding: "1rem 1.5rem",
-          background: "linear-gradient(135deg, #003824 0%, #004831 100%)",
+          background: "linear-gradient(135deg, rgb(37, 99, 235) 0%, rgb(30, 58, 138) 100%)",
           color: "#ffffff",
           display: "flex",
           alignItems: "center",
@@ -2430,7 +2430,7 @@ export function AskAIChatbot({
               animation: isLoading ? "pulseGlow 2s infinite ease-in-out" : "none",
             }}
           >
-            <Sparkles size={22} style={{ color: "#4ade80" }} />
+            <Sparkles size={22} style={{ color: "#60a5fa" }} />
           </div>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
@@ -2450,7 +2450,7 @@ export function AskAIChatbot({
                     padding: "0.1rem 0.5rem",
                     backgroundColor: "rgba(74, 222, 128, 0.2)",
                     border: "1px solid rgba(74, 222, 128, 0.4)",
-                    color: "#4ade80",
+                    color: "#60a5fa",
                     borderRadius: "9999px",
                     fontSize: "0.6875rem",
                     fontWeight: "600",
@@ -2478,10 +2478,10 @@ export function AskAIChatbot({
                 style={{
                   width: "7px",
                   height: "7px",
-                  backgroundColor: "#4ade80",
+                  backgroundColor: "#60a5fa",
                   borderRadius: "50%",
                   display: "inline-block",
-                  boxShadow: "0 0 6px #4ade80",
+                  boxShadow: "0 0 6px #60a5fa",
                   animation: isLoading ? "pulseGlow 1.2s infinite ease-in-out" : "none",
                 }}
               ></span>
@@ -2568,12 +2568,12 @@ export function AskAIChatbot({
               style={{
                 width: "4rem",
                 height: "4rem",
-                backgroundColor: "#ecfdf5",
+                backgroundColor: "#eff6ff",
                 borderRadius: "50%",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#004831",
+                color: "#1e3a8a",
                 marginBottom: "1rem",
               }}
             >
@@ -2626,7 +2626,7 @@ export function AskAIChatbot({
                   width: "2rem",
                   height: "2rem",
                   borderRadius: "50%",
-                  backgroundColor: msg.role === "user" ? "#004831" : "#059669",
+                  backgroundColor: msg.role === "user" ? "#1e3a8a" : "#2563eb",
                   color: "#ffffff",
                   display: "flex",
                   alignItems: "center",
@@ -2642,7 +2642,7 @@ export function AskAIChatbot({
                 style={{
                   padding: "0.875rem 1.125rem",
                   borderRadius: "1.25rem",
-                  backgroundColor: msg.role === "user" ? "#004831" : "#ffffff",
+                  backgroundColor: msg.role === "user" ? "#1e3a8a" : "#ffffff",
                   color: msg.role === "user" ? "#ffffff" : "#1e293b",
                   border: msg.role === "user" ? "none" : "1px solid #e2e8f0",
                   boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
@@ -2735,7 +2735,7 @@ export function AskAIChatbot({
                     width: "2.25rem",
                     height: "2.25rem",
                     borderRadius: "50%",
-                    background: "linear-gradient(135deg, #059669, #004831)",
+                    background: "linear-gradient(135deg, #2563eb, #1e3a8a)",
                     color: "#ffffff",
                     display: "flex",
                     alignItems: "center",
@@ -2754,8 +2754,8 @@ export function AskAIChatbot({
                     <span
                       style={{
                         padding: "0.15rem 0.5rem",
-                        backgroundColor: "#ecfdf5",
-                        color: "#059669",
+                        backgroundColor: "#eff6ff",
+                        color: "#2563eb",
                         borderRadius: "9999px",
                         fontSize: "0.6875rem",
                         fontWeight: "600",
@@ -2784,7 +2784,7 @@ export function AskAIChatbot({
                   fontWeight: "600",
                 }}
               >
-                <Loader2 size={13} className="animate-spin" style={{ color: "#059669" }} />
+                <Loader2 size={13} className="animate-spin" style={{ color: "#2563eb" }} />
                 <span>{loadingSeconds.toFixed(1)}s</span>
               </div>
             </div>
@@ -2792,7 +2792,7 @@ export function AskAIChatbot({
             <div
               style={{
                 padding: "0.75rem 1rem",
-                backgroundColor: "#f0fdf4",
+                backgroundColor: "#f0f9ff",
                 borderRadius: "0.75rem",
                 border: "1px solid #bbf7d0",
                 display: "flex",
@@ -2807,16 +2807,16 @@ export function AskAIChatbot({
                     width: "8px",
                     height: "8px",
                     borderRadius: "50%",
-                    backgroundColor: "#059669",
+                    backgroundColor: "#2563eb",
                     animation: "pulseGlow 1.2s infinite ease-in-out",
                     shrink: 0,
                   }}
                 />
                 <div>
-                  <div style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#065f46" }}>
+                  <div style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#1e3a8a" }}>
                     {REASONING_STAGES[loadingStage]?.title || "Reasoning..."}
                   </div>
-                  <div style={{ fontSize: "0.75rem", color: "#047857" }}>
+                  <div style={{ fontSize: "0.75rem", color: "#1d4ed8" }}>
                     {REASONING_STAGES[loadingStage]?.detail || "Analyzing data..."}
                   </div>
                 </div>
@@ -2828,7 +2828,7 @@ export function AskAIChatbot({
                     width: "6px",
                     height: "6px",
                     borderRadius: "50%",
-                    backgroundColor: "#059669",
+                    backgroundColor: "#2563eb",
                     animation: "bounceDot 1.4s infinite ease-in-out 0ms",
                   }}
                 />
@@ -2837,7 +2837,7 @@ export function AskAIChatbot({
                     width: "6px",
                     height: "6px",
                     borderRadius: "50%",
-                    backgroundColor: "#059669",
+                    backgroundColor: "#2563eb",
                     animation: "bounceDot 1.4s infinite ease-in-out 200ms",
                   }}
                 />
@@ -2846,7 +2846,7 @@ export function AskAIChatbot({
                     width: "6px",
                     height: "6px",
                     borderRadius: "50%",
-                    backgroundColor: "#059669",
+                    backgroundColor: "#2563eb",
                     animation: "bounceDot 1.4s infinite ease-in-out 400ms",
                   }}
                 />
@@ -2870,7 +2870,7 @@ export function AskAIChatbot({
                     style={{
                       padding: "0.375rem 0.5rem",
                       borderRadius: "0.5rem",
-                      backgroundColor: isCompleted ? "#ecfdf5" : isCurrent ? "#f0fdf4" : "#f8fafc",
+                      backgroundColor: isCompleted ? "#eff6ff" : isCurrent ? "#f0f9ff" : "#f8fafc",
                       border: isCompleted
                         ? "1px solid #a7f3d0"
                         : isCurrent
@@ -2888,7 +2888,7 @@ export function AskAIChatbot({
                         height: "14px",
                         borderRadius: "50%",
                         backgroundColor: isCompleted
-                          ? "#059669"
+                          ? "#2563eb"
                           : isCurrent
                           ? "#10b981"
                           : "#cbd5e1",
@@ -2907,7 +2907,7 @@ export function AskAIChatbot({
                       style={{
                         fontSize: "0.6875rem",
                         fontWeight: isCurrent ? "700" : "500",
-                        color: isCompleted ? "#065f46" : isCurrent ? "#047857" : "#94a3b8",
+                        color: isCompleted ? "#1e3a8a" : isCurrent ? "#1d4ed8" : "#94a3b8",
                         whiteSpace: "nowrap",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
@@ -2943,7 +2943,7 @@ export function AskAIChatbot({
           <div
             style={{
               padding: "0.375rem 0.75rem",
-              backgroundColor: "#ecfdf5",
+              backgroundColor: "#eff6ff",
               border: "1px solid #a7f3d0",
               borderRadius: "0.5rem",
               display: "flex",
@@ -2957,7 +2957,7 @@ export function AskAIChatbot({
                 display: "flex",
                 alignItems: "center",
                 gap: "0.5rem",
-                color: "#065f46",
+                color: "#1e3a8a",
                 fontWeight: "bold",
               }}
             >
@@ -2967,7 +2967,7 @@ export function AskAIChatbot({
             <button
               type="button"
               onClick={() => setAttachedFile(null)}
-              style={{ background: "none", border: "none", color: "#065f46", cursor: "pointer" }}
+              style={{ background: "none", border: "none", color: "#1e3a8a", cursor: "pointer" }}
             >
               <X size={14} />
             </button>
@@ -3045,7 +3045,7 @@ export function AskAIChatbot({
               borderRadius: "0.75rem",
               fontSize: "0.875rem",
               outline: "none",
-              backgroundColor: isLoading ? "#f0fdf4" : "#ffffff",
+              backgroundColor: isLoading ? "#f0f9ff" : "#ffffff",
               transition: "all 0.2s ease",
             }}
           />
@@ -3055,7 +3055,7 @@ export function AskAIChatbot({
             disabled={(!inputValue.trim() && !attachedFile) || isLoading}
             style={{
               padding: "0.625rem 1.125rem",
-              backgroundColor: "#004831",
+              backgroundColor: "#1e3a8a",
               opacity: (!inputValue.trim() && !attachedFile) || isLoading ? 0.6 : 1,
               color: "#ffffff",
               border: "none",
@@ -3104,7 +3104,7 @@ export function AskAIChatbot({
           width: "3.75rem",
           height: "3.75rem",
           borderRadius: "50%",
-          backgroundColor: "#004831",
+          backgroundColor: "#1e3a8a",
           color: "#ffffff",
           border: "3px solid #ffffff",
           boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1)",
@@ -3116,7 +3116,7 @@ export function AskAIChatbot({
           transition: "all 0.2s ease-in-out",
         }}
       >
-        <Sparkles size={28} style={{ color: "#4ade80" }} />
+        <Sparkles size={28} style={{ color: "#60a5fa" }} />
       </button>
 
       {/* Floating Drawer / Modal */}

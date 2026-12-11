@@ -15,11 +15,11 @@ const getInvoiceKey = (item, index) =>
   item.invoiceNumber ?? item.invoicenumber ?? item.invoiceNo ?? item.sno ?? index;
 
 const approvalButtonSx = {
-  backgroundColor: "#292075",
+  backgroundColor: "rgb(98, 110, 173)",
   color: "#ffffff",
-  "&:hover": { backgroundColor: "#21185f" },
+  "&:hover": { backgroundColor: "rgb(98, 110, 173)" },
   "&.Mui-disabled": {
-    backgroundColor: "#292075 !important",
+    backgroundColor: "rgb(98, 110, 173) !important",
     color: "#ffffff !important",
     opacity: 1,
   },

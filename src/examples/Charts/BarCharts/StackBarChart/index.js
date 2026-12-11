@@ -108,12 +108,12 @@ function StackBarChart({ color }) {
       {
         label: "Available Limit",
         data: chartData.avalAmount, // Fixed reference here
-        backgroundColor: "#004831",
+        backgroundColor: "#626EAD",
       },
       {
         label: "Utilised Limit",
         data: chartData.utilAmount, // Fixed reference here
-        backgroundColor: "#4CAE50",
+        backgroundColor: "#c4c8da",
       },
     ],
   };

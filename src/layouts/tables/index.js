@@ -57,7 +57,7 @@ function Tables() {
 
   const getStatusColor = (status) => {
     const s = status.replace(/\s+/g, "");
-    if (s === "DISBURSED") return "#008533";
+    if (s === "DISBURSED") return "rgb(98, 110, 173)";
     if (s === "PARTIALLYDISBURSED") return "#748D92";
     if (s === "REJECTED") return "#d32f2f";
     return "#999";

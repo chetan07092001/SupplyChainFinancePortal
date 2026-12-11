@@ -26,7 +26,8 @@ export default styled(Drawer)(({ theme, ownerState }) => {
   const { xxl } = boxShadows;
   const { pxToRem, linearGradient } = functions;
 
-  let backgroundValue = darkMode ? background.sidenav : "#006341";
+  let backgroundValue = darkMode ? background.sidenav : "rgb(50 108 173 / 90%)";
+
   if (transparentSidenav) {
     backgroundValue = transparent.main;
   } else if (whiteSidenav) {

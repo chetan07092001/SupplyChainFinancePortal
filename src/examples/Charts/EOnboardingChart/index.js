@@ -52,7 +52,7 @@ const centerTextPlugin = {
   },
 };
 
-function PieChart() {
+function EOnboardingChart() {
   // Initialize counts to zeros until API response arrives
   const initialCounts = new Array(8).fill(0);
   const [counts, setCounts] = useState(initialCounts);
@@ -142,14 +142,14 @@ function PieChart() {
 
   const labels = apiLabels.map((l) => apiToDisplay[l] ?? l);
   const colors = [
-    "#1f77b4",
-    "#ff7f0e",
+    "#626EAD",
+    "#c4c8da",
     "#2ca02c",
     "#d62728",
     "#9467bd",
     "#8c564b",
     "#e377c2",
-    "#7f7f7f",
+    "#313544",
   ];
 
   const data = {
@@ -233,14 +233,7 @@ function PieChart() {
                 ctx.chart.data._originalCounts &&
                 ctx.chart.data._originalCounts[ctx.dataIndex]) ||
               ctx.raw;
-            const total =
-              (ctx.chart &&
-                ctx.chart.data &&
-                ctx.chart.data._originalCounts &&
-                ctx.chart.data._originalCounts.reduce((a, b) => a + b, 0)) ||
-              ctx.dataset.data.reduce((a, b) => a + b, 0);
-            const pct = total ? ((original / total) * 100).toFixed(1) : 0;
-            return `${label}: ${original} (${pct}%)`;
+            return `${label}: ${Math.round(original)}`;
           },
         },
       },
@@ -293,4 +286,4 @@ function PieChart() {
   );
 }
 
-export default PieChart;
+export default EOnboardingChart;
